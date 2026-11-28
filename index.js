@@ -1,16 +1,17 @@
 const express = require('express');
+const path = require('path');
 const app = express();
 
 app.set('trust proxy', true);
+app.use(express.static(__dirname)); // Allows your site to load images and CSS files
 
 app.get('/', (req, res) => {
   const visitorIp = req.ip;
   const timestamp = new Date().toISOString();
   
-  // Prints to your hosting dashboard's live logs
   console.log(`[${timestamp}] Visitor IP: ${visitorIp}`);
   
-  res.send('<h1>Welcome to the website!</h1>');
+  res.sendFile(path.join(__dirname, 'index.html'));
 });
 
 const PORT = process.env.PORT || 3000;
