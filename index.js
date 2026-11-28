@@ -3,7 +3,7 @@ const path = require('path');
 const app = express();
 
 app.set('trust proxy', true);
-app.use(express.static(__dirname)); // Allows your site to load images and CSS files
+app.use(express.static(__dirname));
 
 app.get('/', (req, res) => {
   const visitorIp = req.ip;
@@ -16,3 +16,4 @@ app.get('/', (req, res) => {
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+
